@@ -72,6 +72,9 @@ test("catalogue order: the Zafieon catalogue first, in Zafieon's order, then the
   const ordered = [...published].sort((a, b) => a.sortOrder - b.sortOrder);
   assert.deepEqual(ordered.slice(0, zafieon.length).map((p) => p.slug), zafieon);
   assert.equal(new Set(seedProducts.map((p) => p.sortOrder)).size, seedProducts.length, "sort orders are unique");
-  // Homepage: the first six of the Zafieon catalogue, and only those.
-  assert.deepEqual(ordered.filter((p) => p.featured).map((p) => p.slug), zafieon.slice(0, 6));
+  // Homepage: the six the client chose, in catalogue order, and only those.
+  assert.deepEqual(
+    ordered.filter((p) => p.featured).map((p) => p.slug),
+    ["femulet", "florabet-ll", "zyfolic", "proluvia-aq", "ferrin-xt", "luna-35"],
+  );
 });

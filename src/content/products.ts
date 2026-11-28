@@ -640,8 +640,15 @@ const zafieonRange = ZAFIEON_ORDER.map((slug) => {
 });
 if (zafieonRange.length !== sharedRange.length) throw new Error("Every shared-range product must be named in ZAFIEON_ORDER.");
 
-/** Products featured on the homepage: the first six of the Zafieon catalogue. */
-const HOMEPAGE_FEATURED = 6;
+/**
+ * Products featured on the homepage, chosen by the client (they show in
+ * catalogue order). Ferrin-XT and Luna 35 replaced Meta-CoQ 300 and
+ * Zyfolic Q4 at the client's request.
+ */
+const HOMEPAGE_FEATURED = new Set<string>(["femulet", "florabet-ll", "zyfolic", "proluvia-aq", "ferrin-xt", "luna-35"]);
+for (const slug of HOMEPAGE_FEATURED) {
+  if (!sharedRange.some((r) => r.slug === slug)) throw new Error(`Homepage featured list names an unknown product: ${slug}`);
+}
 
 /**
  * Catalogue order, used everywhere products are listed (sortOrder, ascending):
@@ -650,7 +657,7 @@ const HOMEPAGE_FEATURED = 6;
  * Products added later in the dashboard default to 500, after both.
  */
 export const seedProducts: Product[] = [
-  ...zafieonRange.map((e, i) => ({ ...record(e, i + 1), featured: i < HOMEPAGE_FEATURED })),
+  ...zafieonRange.map((e, i) => ({ ...record(e, i + 1), featured: HOMEPAGE_FEATURED.has(e.slug) })),
   ...womensHealth.map((e, i) => ({ ...record(e, 101 + i), featured: false })),
   ...generalMedicine.map((e, i) => ({ ...record(e, 101 + womensHealth.length + i), featured: false })),
 ];

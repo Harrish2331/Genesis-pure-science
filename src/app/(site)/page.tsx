@@ -41,7 +41,7 @@ export default async function HomePage() {
   const tagline = showFact(settings.brand.tagline);
   const wa = showFact(settings.contact.whatsapp);
   const waHref = wa ? whatsappUrl(wa.value, settings.contact.whatsappMessage) : null;
-  // Products flagged "Featured" (the first six of the Zafieon catalogue), in
+  // Products flagged "Featured" (the six the client chose — see src/content/products.ts), in
   // catalogue order; the first six products if none is flagged.
   const featured = (products.some((p) => p.featured) ? products.filter((p) => p.featured) : products).slice(0, 6);
   const axonRelationship = showFact(settings.axon.relationship);
