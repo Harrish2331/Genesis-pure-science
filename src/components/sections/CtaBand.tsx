@@ -15,18 +15,23 @@ import { IMAGES } from "@/content/images";
  *
  * Phones and tablets: the artwork fills the top of the card and fades into
  * the wash; the text and buttons follow beneath it.
+ *
+ * `children` (the homepage's office addresses) follow the banner within the
+ * same section.
  */
 export function CtaBand({
   title = "Let’s talk about what you need.",
   body = "Questions about a product, distribution or partnership? Our team will be glad to help.",
   whatsappHref,
   contactHref = "/contact",
+  children,
 }: {
   title?: string;
   body?: string;
   whatsappHref?: string | null;
   /** Where "Contact our team" goes; the Contact page points it at its own options. */
   contactHref?: string;
+  children?: React.ReactNode;
 }) {
   const art = IMAGES.contactBanner;
   return (
@@ -77,6 +82,7 @@ export function CtaBand({
           </div>
         </div>
       </div>
+      {children ? <div className="mt-8 md:mt-10">{children}</div> : null}
     </section>
   );
 }

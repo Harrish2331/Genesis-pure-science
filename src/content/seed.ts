@@ -102,14 +102,26 @@ export const seedSettings: Settings = {
     hours: unknown(),
     offices: [
       {
-        id: "corporate",
-        label: "Corporate Office",
-        // Exactly as printed on the Genesis business-card artwork
-        // (Genesis_Card_FRONT_preview_trimmed_600dpi.png). Unconfirmed:
-        // review mode only until Genesis confirms it in the dashboard.
-        lines: ["Unit No-4, 3rd Floor,", "G' Block, BK Complex,", "Inspire Main Road,", "Mumbai - 400051."],
+        id: "hq",
+        label: "HQ Office Address",
+        // Supplied 6 December 2026 as "the Zafieon Pharma headquarters
+        // address". Wording is from Zafieon Pharma's verified Corporate
+        // Office (zafieon-web/src/data/site.ts). It is the same Inspire BKC
+        // unit printed on the Genesis business card, which read "Unit No-4,
+        // 3rd Floor, G' Block, BK Complex, Inspire Main Road, Mumbai -
+        // 400051". Zafieon's maps link was opened and checked by Zafieon: it
+        // resolves to Unit No. 4, 3rd Floor, Inspire BKC, Mumbai 400051.
+        lines: ["3rd Floor, Unit No. 4, Inspire, Main Road,", "G Block, BKC, Bandra Kurla Complex,", "Mumbai, Maharashtra – 400051."],
+        mapsUrl: "https://share.google/OHvZiG2RnKI5Pc2wG",
+        confirmed: true,
+      },
+      {
+        id: "chennai-cfa",
+        label: "Chennai CFA Address",
+        // Supplied by Genesis on 6 December 2026; shown exactly as given.
+        lines: ["No-6, First Floor, East Facing,", "Vel Murugan Nagar,", "Chennai."],
         mapsUrl: "",
-        confirmed: false,
+        confirmed: true,
       },
     ],
     departments: [

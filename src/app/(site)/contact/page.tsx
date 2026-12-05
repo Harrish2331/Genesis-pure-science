@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { OfficeCards } from "@/components/content/OfficeCards";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { IMAGES } from "@/content/images";
-import { ClockIcon, DocIcon, ExternalIcon, MailIcon, PhoneIcon, PinIcon, SocialIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ClockIcon, DocIcon, MailIcon, PhoneIcon, SocialIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { getSettings, showCopy, showFact } from "@/lib/content/public";
 import { pageMetadata } from "@/lib/seo";
 import { productEnquiryMessage, whatsappUrl } from "@/lib/whatsapp";
@@ -164,33 +165,11 @@ export default async function ContactPage({ searchParams }: { searchParams: SP }
             </h2>
           </div>
 
-          <div className={`mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 lg:gap-8 ${offices.length ? "lg:grid-cols-2" : "max-w-3xl"}`}>
-            {offices.length ? (
-              <div className="card p-6 md:p-8" data-reveal>
-                <h3 className="font-display text-lg font-semibold text-ink">Office</h3>
-                <ul className="mt-6 divide-y divide-line">
-                  {offices.map((o) => (
-                    <Row key={o.id} icon={<PinIcon size={20} />} title={o.label}>
-                      <address className="not-italic">
-                        {o.lines.filter(Boolean).map((l) => (
-                          <span key={l} className="block">
-                            {l}
-                          </span>
-                        ))}
-                      </address>
-                      {o.mapsUrl ? (
-                        <a href={o.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-1 text-sm">
-                          Open in Google Maps <ExternalIcon size={15} />
-                          <span className="sr-only">(opens in a new tab)</span>
-                        </a>
-                      ) : null}
-                    </Row>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+          {/* Each office on its own card, then the business details. */}
+          <div className={`mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 lg:gap-8 ${offices.length ? "lg:grid-cols-12 lg:items-start" : "max-w-3xl"}`}>
+            {offices.length ? <OfficeCards offices={offices} className="lg:col-span-8" /> : null}
 
-            <div className="card p-6 md:p-8" data-reveal style={{ ["--reveal-delay" as string]: 1 }}>
+            <div className={`card p-6 md:p-8 ${offices.length ? "lg:col-span-4" : ""}`} data-reveal style={{ ["--reveal-delay" as string]: 2 }}>
               <h3 className="font-display text-lg font-semibold text-ink">Business details</h3>
               <ul className="mt-6 divide-y divide-line">
                 {waHref ? (

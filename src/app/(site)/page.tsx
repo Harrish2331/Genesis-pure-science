@@ -6,6 +6,8 @@ import { Molecule, RibbonBackdrop } from "@/components/brand/Motifs";
 import { InsightCard } from "@/components/content/InsightCard";
 import { NetworkCertifications } from "@/components/content/Certifications";
 import { PartnerLogoWall } from "@/components/content/PartnerLogoWall";
+import { CollaborativePartners } from "@/components/content/CollaborativePartners";
+import { OfficeCards } from "@/components/content/OfficeCards";
 import { ProductCard } from "@/components/content/ProductCard";
 import { IllustrativeImage } from "@/components/sections/IllustrativeImage";
 import { IntroVideo } from "@/components/sections/IntroVideo";
@@ -46,6 +48,7 @@ export default async function HomePage() {
   // catalogue order; the first six products if none is flagged.
   const featured = (products.some((p) => p.featured) ? products.filter((p) => p.featured) : products).slice(0, 6);
   const axonRelationship = showFact(settings.axon.relationship);
+  const offices = settings.contact.offices.filter((o) => o.confirmed && o.lines.some(Boolean));
   // Figures for the statistics band — all computed, none typed in.
   const stats = [
     { value: products.length, label: "Products" },
@@ -76,7 +79,7 @@ export default async function HomePage() {
                     above it is part of the same heading, so the page's one
                     H1 reads "Genesis Pure Lifesciences — Excellence In Every
                     Molecule"; it looks exactly as before. */}
-                <h1 className="flex flex-col gap-6">
+                <h1 id="hero-heading" className="flex flex-col gap-6">
                   <CopyText copy={showCopy(c.heroEyebrow)} as="span" className="eyebrow leading-[1.7]" />
                   <span className="t-display block !text-[clamp(2.6rem,1.5rem+3.4vw,4.6rem)] !leading-[1.02] text-ink">
                     <SloganText text={tagline.value} />
@@ -296,10 +299,27 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── 8 · Contact CTA ────────────────────────────────────────── */}
+      {/* ── 8 · Collaborative partners ─────────────────────────────── */}
+      <section className="bg-white section-y !pb-4 md:!pb-6" aria-labelledby="collaborators-heading">
+        <div className="container-x">
+          <SectionHeader
+            eyebrow="Partnerships"
+            title={<span id="collaborators-heading">Our collaborative partners</span>}
+            intro="The companies Genesis Pure Lifesciences works alongside."
+            align="center"
+          />
+          <div className="mt-12">
+            <CollaborativePartners />
+          </div>
+        </div>
+      </section>
+
+      {/* ── 9 · Contact: the banner, then the office addresses ─────── */}
       <div className="relative">
         <Molecule className="pointer-events-none absolute left-[6%] top-0 hidden opacity-60 lg:block" size={60} />
-        <CtaBand whatsappHref={waHref} />
+        <CtaBand whatsappHref={waHref}>
+          <OfficeCards offices={offices} />
+        </CtaBand>
       </div>
     </>
   );
