@@ -16,6 +16,15 @@ export type LegalDoc = {
   body: string;
 };
 
+const NO_ANALYTICS = "We do not use advertising or analytics cookies. The only cookie this website sets is a security cookie used when an authorised administrator signs in to manage content.";
+const WITH_ANALYTICS =
+  "**Analytics.** We use Google Analytics to understand how visitors use this website, such as which pages are viewed and how visitors arrive. Google Analytics sets cookies and receives your IP address and browser information; Google processes this data under its own privacy policy. We do not use advertising cookies, and we do not use analytics to identify individual visitors. You can block these cookies in your browser settings. Apart from analytics, the only cookie this website sets is a security cookie used when an authorised administrator signs in to manage content.";
+
+/** The privacy policy as it applies: the analytics paragraph appears only while Google Analytics is switched on. */
+export function privacyPolicyFor({ analytics }: { analytics: boolean }): LegalDoc {
+  return analytics ? { ...privacyPolicy, body: privacyPolicy.body.replace(NO_ANALYTICS, WITH_ANALYTICS) } : privacyPolicy;
+}
+
 export const privacyPolicy: LegalDoc = {
   slug: "privacy-policy",
   title: "Privacy Policy",

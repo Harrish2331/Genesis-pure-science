@@ -20,7 +20,7 @@ import { productEnquiryMessage, whatsappUrl } from "@/lib/whatsapp";
 export const revalidate = 300;
 
 export const metadata = pageMetadata({
-  title: "Our Focus",
+  title: "Our Focus — Women’s Health & General Medicine",
   description:
     "Genesis Pure Lifesciences focuses on women’s health, general medicine and surgicals, through Axon Surgicals. Explore each area and its products.",
   path: "/our-focus",

@@ -16,9 +16,9 @@ import Link from "next/link";
 export const revalidate = 300;
 
 export const metadata = pageMetadata({
-  title: "About Genesis",
+  title: "About Us — Indian Pharmaceutical Company",
   description:
-    "Who we are, our vision and mission, the values we work by and our commitment to quality across women’s health and general medicine.",
+    "About Genesis Pure Lifesciences: who we are, our vision and mission, the values we work by and our commitment to quality in women’s health and general medicine.",
   path: "/about",
 });
 

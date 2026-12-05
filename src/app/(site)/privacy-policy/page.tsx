@@ -1,5 +1,6 @@
 import { LegalPage } from "@/components/sections/LegalPage";
-import { privacyPolicy } from "@/content/legal";
+import { privacyPolicy, privacyPolicyFor } from "@/content/legal";
+import { gaMeasurementId } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,5 +10,6 @@ export const metadata = pageMetadata({
 });
 
 export default function PrivacyPolicyPage() {
-  return <LegalPage doc={privacyPolicy} />;
+  // States whether Google Analytics is in use, so the policy always matches the site.
+  return <LegalPage doc={privacyPolicyFor({ analytics: Boolean(gaMeasurementId()) })} />;
 }

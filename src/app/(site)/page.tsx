@@ -28,10 +28,11 @@ export async function generateMetadata() {
     ...pageMetadata({
       title: "Genesis Pure Lifesciences",
       description:
-        "Genesis Pure Lifesciences is a pharmaceutical company focused on women’s health and general medicine. Explore our focus areas, products, manufacturing partners and latest insights.",
+        "Official website of Genesis Pure Lifesciences (Genesis Lifesciences), an Indian pharmaceutical company in women’s health and general medicine. Explore our products.",
       path: "/",
     }),
-    title: { absolute: "Genesis Pure Lifesciences — Excellence In Every Molecule" },
+    // Both names the company is searched by, then what it does.
+    title: { absolute: "Genesis Lifesciences | Genesis Pure Lifesciences — Pharmaceutical Company, India" },
   };
 }
 
@@ -69,13 +70,17 @@ export default async function HomePage() {
         </div>
         <div className="container-x pb-12 pt-[18rem] sm:pt-[23.5rem] md:pb-16 lg:flex lg:min-h-[40rem] lg:items-center lg:pb-20 lg:pt-10">
           <div className="flex flex-col gap-6 lg:max-w-[38rem]">
-            <CopyText copy={showCopy(c.heroEyebrow)} as="span" className="eyebrow" />
             {tagline ? (
               <>
-                {/* The official slogan is the hero headline. */}
-                <h1 className="t-display !text-[clamp(2.6rem,1.5rem+3.4vw,4.6rem)] !leading-[1.02] text-ink">
-                  <SloganText text={tagline.value} />
-                 
+                {/* The official slogan is the hero headline. The company name
+                    above it is part of the same heading, so the page's one
+                    H1 reads "Genesis Pure Lifesciences — Excellence In Every
+                    Molecule"; it looks exactly as before. */}
+                <h1 className="flex flex-col gap-6">
+                  <CopyText copy={showCopy(c.heroEyebrow)} as="span" className="eyebrow leading-[1.7]" />
+                  <span className="t-display block !text-[clamp(2.6rem,1.5rem+3.4vw,4.6rem)] !leading-[1.02] text-ink">
+                    <SloganText text={tagline.value} />
+                  </span>
                 </h1>
                 <CopyText
                   copy={showCopy(c.heroHeadline)}
@@ -85,6 +90,7 @@ export default async function HomePage() {
               </>
             ) : (
               <>
+                <CopyText copy={showCopy(c.heroEyebrow)} as="span" className="eyebrow" />
                 <CopyText copy={showCopy(c.heroHeadline)} as="h1" className="t-display max-w-[21ch] text-ink" />
                 <CopyText copy={showCopy(c.heroIntro)} className="lead max-w-xl" />
               </>

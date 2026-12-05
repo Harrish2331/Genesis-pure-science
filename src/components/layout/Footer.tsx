@@ -157,6 +157,7 @@ export function Footer({ settings, whatsappHref }: { settings: Settings; whatsap
 
       <div className="relative border-t border-line">
         <p className="container-x pt-5 text-xs leading-relaxed text-muted">
+          genesislifesciences.in is the official website of Genesis Pure Lifesciences (Genesis Lifesciences).{" "}
           Information relating to prescription medicines on this site is intended for registered medical practitioners and healthcare or
           trade professionals. Nothing on this site is a substitute for professional medical advice.
         </p>

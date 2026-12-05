@@ -13,14 +13,22 @@ export function isPreviewDeployment(): boolean {
 }
 
 /**
- * Canonical origin, without a trailing slash. Set NEXT_PUBLIC_SITE_URL to the
- * production domain once Genesis confirms it; on Vercel the project's
- * production domain is used as a fallback so canonicals never point at a
- * preview or localhost URL in production.
+ * The official website. In production every canonical URL, the sitemap,
+ * robots.txt and the structured data use this origin: https, with www. The
+ * apex domain and the vercel.app address redirect here.
+ */
+export const PRODUCTION_ORIGIN = "https://www.genesislifesciences.in";
+
+/**
+ * Canonical origin, without a trailing slash. NEXT_PUBLIC_SITE_URL overrides
+ * it. Otherwise production uses PRODUCTION_ORIGIN, Vercel previews use the
+ * project's production address, and local builds use localhost, so
+ * canonicals never point at a preview or vercel.app URL in production.
  */
 export function siteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicit) return explicit.replace(/\/+$/, "");
+  if (process.env.VERCEL_ENV === "production") return PRODUCTION_ORIGIN;
   const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelProd) return `https://${vercelProd.replace(/\/+$/, "")}`;
   return `http://localhost:${process.env.PORT ?? 3000}`;
@@ -32,3 +40,14 @@ export function absoluteUrl(path = "/"): string {
 }
 
 export const googleSiteVerification = () => process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined;
+
+/**
+ * Google Analytics 4 measurement ID (G-XXXXXXXXXX), read from
+ * NEXT_PUBLIC_GA_MEASUREMENT_ID. Analytics loads only on the production site,
+ * and only when a well-formed ID is set.
+ */
+export function gaMeasurementId(): string | undefined {
+  const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim().toUpperCase();
+  if (!id || !/^G-[A-Z0-9]{4,}$/.test(id) || isPreviewDeployment()) return undefined;
+  return id;
+}

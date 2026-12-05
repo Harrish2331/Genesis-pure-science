@@ -30,7 +30,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const { category, sub } = selection(sp);
   const cat = category ? CATEGORIES.find((c) => c.id === category)! : null;
   const subMeta = sub ? subcategoryMeta(sub) : null;
-  const title = subMeta ? `${subMeta.label} — ${cat!.label} Products` : cat ? `${cat.label} Products` : "Products";
+  const title = subMeta ? `${subMeta.label} — ${cat!.label} Products` : cat ? `${cat.label} Products` : "Pharmaceutical Products";
   const path = subMeta ? `/products?category=${category}&sub=${sub}` : cat ? `/products?category=${cat.id}` : "/products";
   return pageMetadata({
     title,
@@ -38,7 +38,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
       ? `${subMeta.label} products from Genesis Pure Lifesciences. ${subMeta.short}`
       : cat
         ? `${cat.label} products from Genesis Pure Lifesciences. ${cat.short}`
-        : "The Genesis Pure Lifesciences product catalogue — women’s health and general medicine, by therapeutic area.",
+        : "The Genesis Pure Lifesciences product catalogue: pharmaceutical and nutraceutical products for women’s health and general medicine, by therapeutic area.",
     path,
     // Search and form-filter permutations are not separate pages for indexing.
     noindex: Boolean(sp.q || sp.form),

@@ -21,8 +21,8 @@ type SP = Promise<{ q?: string; category?: string; page?: string }>;
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const sp = await searchParams;
   return pageMetadata({
-    title: "Insights",
-    description: "Articles, news and company updates from Genesis Pure Lifesciences.",
+    title: "Insights — Pharmaceutical Industry News",
+    description: "Pharmaceutical industry news, regulatory updates and company articles from Genesis Pure Lifesciences.",
     path: "/insights",
     noindex: Boolean(sp.q || sp.category || (sp.page && sp.page !== "1")),
   });

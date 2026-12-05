@@ -33,7 +33,7 @@ import { productEnquiryMessage, whatsappUrl } from "@/lib/whatsapp";
 export const revalidate = 300;
 
 export const metadata = pageMetadata({
-  title: "Manufacturing & Quality",
+  title: "Manufacturing Partners & Quality",
   description:
     "The manufacturing partners Genesis Pure Lifesciences works with, their stated capabilities and certifications, and the dosage forms in the Genesis range.",
   path: "/manufacturing",

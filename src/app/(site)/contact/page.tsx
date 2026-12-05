@@ -10,8 +10,9 @@ import type { Settings } from "@/lib/content/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
-    title: "Contact",
-    description: "Contact Genesis Pure Lifesciences by email, telephone or WhatsApp about products, distribution or partnerships.",
+    title: "Contact Us",
+    description:
+      "Contact Genesis Pure Lifesciences (Genesis Lifesciences) by email, telephone or WhatsApp about our products, distribution or manufacturing partnerships.",
     path: "/contact",
   });
 }

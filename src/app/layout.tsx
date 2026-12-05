@@ -18,7 +18,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-brand", display: "swap" });
 
 const DESCRIPTION =
-  "Genesis Pure Lifesciences is a pharmaceutical company focused on women’s health and general medicine.";
+  "Genesis Pure Lifesciences (Genesis Lifesciences) is an Indian pharmaceutical company focused on women’s health and general medicine.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

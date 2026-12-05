@@ -59,6 +59,19 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      /**
+       * One address for the whole site. The project's vercel.app address
+       * served a full duplicate of www.genesislifesciences.in; it now
+       * forwards there permanently, path and query intact. (Vercel itself
+       * sends http:// and the apex domain to https://www.) Preview and
+       * per-deployment URLs use other host names and are unaffected.
+       */
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "genesis-pure-lifesciences.vercel.app" }],
+        destination: "https://www.genesislifesciences.in/:path*",
+        permanent: true,
+      },
       { source: "/notices", destination: "/", permanent: true },
       { source: "/axon-surgicals", destination: "/our-focus#surgicals", permanent: true },
     ];

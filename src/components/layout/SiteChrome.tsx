@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { IntroSplash } from "@/components/brand/IntroSplash";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -31,6 +32,7 @@ export async function SiteChrome({ children }: { children: React.ReactNode }) {
       {href ? <WhatsAppFloat href={href} /> : null}
       <RevealObserver />
       <JsonLd data={[organizationLd(settings), websiteLd()]} />
+      <Analytics />
     </div>
   );
 }
